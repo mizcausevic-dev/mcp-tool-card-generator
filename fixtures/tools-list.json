@@ -1,0 +1,45 @@
+{
+  "tools": [
+    {
+      "name": "list_invoices",
+      "description": "List invoices for a customer with optional date filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "since": { "type": "string", "format": "date" }
+        },
+        "required": ["customer_id"]
+      }
+    },
+    {
+      "name": "create_refund",
+      "description": "Issue a refund against a Stripe charge for a customer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "charge_id": { "type": "string" },
+          "amount": { "type": "number" }
+        },
+        "required": ["charge_id"]
+      }
+    },
+    {
+      "name": "delete_account",
+      "description": "Permanently delete a user account and all associated data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "user_id": { "type": "string" } },
+        "required": ["user_id"]
+      }
+    },
+    {
+      "name": "rotate_api_key",
+      "description": "Rotate the API secret key for a service principal.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "principal": { "type": "string" } }
+      }
+    }
+  ]
+}
